@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FahmiCell — Top Up Game, Pulsa & E-Wallet Instan</title>
+  <meta name="description" content="Top up game favorit, pulsa, token listrik, dan e-wallet cepat, aman, dan terpercaya 24 jam di FahmiCell." />
+
+  <!-- Favicon dari Ikon FC Gradien Biru Ungu -->
+  <link rel="icon" type="image/png" href="favicon.png" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandBlue: '#1D4ED8',
+            brandPurple: '#7C3AED',
+            darkBg: '#090D1A',
+            darkCard: '#11182E'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .fc-gradient {
+      background: linear-gradient(135deg, #1E6BFF 0%, #6D28D9 55%, #9333EA 100%);
+    }
+    .fc-gradient-text {
+      background: linear-gradient(135deg, #60A5FA 0%, #A78BFA 50%, #E879F9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .status-dot {
+      position: relative;
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background-color: #34d399;
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.9);
+      flex-shrink: 0;
+    }
+    .status-dot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #34d399;
+      animation: pulse-ring 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    @keyframes pulse-ring {
+      0% {
+        transform: scale(1);
+        opacity: 0.85;
+      }
+      75%, 100% {
+        transform: scale(2.2);
+        opacity: 0;
+      }
+    }
+    .poster-shape {
+      border-radius: 26px 26px 14px 14px;
+    }
+  </style>
+</head>
+<body class="bg-darkBg text-slate-100 min-h-screen flex flex-col selection:bg-purple-600 selection:text-white">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-darkBg/85 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="#top-hero" title="Kembali ke atas" class="flex items-center group">
+          <div class="bg-white/95 rounded-xl px-2.5 py-1.5 shadow-md shadow-purple-900/20 flex items-center justify-center transition-transform group-hover:scale-105">
+            <img src="logo.png" alt="Logo FahmiCell" class="h-8 w-auto object-contain" />
+          </div>
+        </a>
+        <span
+          title="Sistem online & otomatis 24 jam"
+          class="hidden sm:inline-flex items-center gap-2 text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 select-none"
+        >
+          <span class="status-dot"></span>
+          <span>24/7 Otomatis</span>
+        </span>
+      </div>
+
+      <nav class="flex items-center gap-3 sm:gap-5 text-sm">
+        <a href="#katalog" class="text-slate-300 hover:text-white transition">Layanan</a>
+        <a href="https://fahmicell.gamesquad.id" class="text-slate-300 hover:text-white transition">
+          lainnya
+        </a>
+        <a href="#katalog" class="fc-gradient hover:opacity-95 text-white font-semibold px-4 py-2 rounded-xl shadow-lg shadow-purple-700/30 transition">
+          Top Up Sekarang
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top-hero" class="relative overflow-hidden border-b border-white/10 scroll-mt-20">
+    <div class="absolute -top-24 -left-24 w-80 h-80 bg-blue-600/25 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -right-24 w-80 h-80 bg-purple-600/25 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 py-12 sm:py-16 relative z-10 text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-sm text-purple-200 mb-5">
+        <span>⚡</span>
+        <span>Proses Instan • Pembayaran Aman • Harga Bersahabat</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight max-w-3xl mx-auto">
+        Top Up Game & Pulsa Kilat di <span class="fc-gradient-text">FahmiCell</span>
+      </h1>
+
+      <p class="mt-4 text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+        Mulai dari top up game, pulsa dan paket data semua operator, sampai token listrik PLN—semua bisa diproses cepat, aman, dan otomatis kapan saja di FahmiCell.
+      </p>
+
+      <!-- Search Bar -->
+      <div class="mt-8 max-w-xl mx-auto">
+        <div class="relative">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Cari game, pulsa, voucher, e-wallet, streaming, e-tol, atau paket data..."
+            class="w-full rounded-2xl bg-darkCard border border-white/15 focus:border-purple-500 focus:outline-none py-3.5 pl-4 pr-11 text-sm text-white placeholder-slate-400 shadow-xl"
+          />
+          <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg">🔎</span>
+        </div>
+      </div>
+
+      <!-- Keunggulan Singkat -->
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto text-left">
+        <div class="bg-darkCard/80 border border-white/10 rounded-2xl p-3.5 flex items-center gap-3">
+          <span class="text-2xl">🚀</span>
+          <div>
+            <p class="text-sm font-semibold text-white">Proses Cepat</p>
+            <p class="text-xs text-slate-400">Otomatis setelah bayar</p>
+          </div>
+        </div>
+        <div class="bg-darkCard/80 border border-white/10 rounded-2xl p-3.5 flex items-center gap-3">
+          <span class="text-2xl">🛡️</span>
+          <div>
+            <p class="text-sm font-semibold text-white">Aman & Terpercaya</p>
+            <p class="text-xs text-slate-400">Cukup input ID,nomor hp,nomer token,& nominal</p>
+          </div>
+        </div>
+        <div class="bg-darkCard/80 border border-white/10 rounded-2xl p-3.5 flex items-center gap-3">
+          <span class="text-2xl">💳</span>
+          <div>
+            <p class="text-sm font-semibold text-white">Bayar Praktis</p>
+            <p class="text-xs text-slate-400">QRIS & metode digital</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Katalog Layanan -->
+  <main id="katalog" class="max-w-6xl w-full mx-auto px-4 py-12 flex-1">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+      <div>
+        <h2 class="text-2xl font-bold text-white">Pilih Layanan Top Up</h2>
+        <p class="text-sm text-slate-400 mt-1">Klik kartu layanan untuk membuka form pengisian ID dan pilihan nominal.</p>
+      </div>
+
+      <!-- Filter Kategori -->
+      <div id="categoryTabs" class="flex flex-wrap gap-2">
+        <button data-cat="Semua" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold fc-gradient text-white">Semua</button>
+        <button data-cat="Game" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-darkCard text-slate-300 border border-white/10 hover:border-purple-400/50">Game</button>
+        <button data-cat="E-Wallet" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-darkCard text-slate-300 border border-white/10 hover:border-purple-400/50">E-Wallet</button>
+        <button data-cat="Voucher" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-darkCard text-slate-300 border border-white/10 hover:border-purple-400/50">Voucher</button>
+        <button data-cat="Streaming" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-darkCard text-slate-300 border border-white/10 hover:border-purple-400/50">Streaming</button>
+        <button data-cat="E-Tol" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-darkCard text-slate-300 border border-white/10 hover:border-purple-400/50">E-Tol</button>
+        <button data-cat="Paket Data" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-darkCard text-slate-300 border border-white/10 hover:border-purple-400/50">Paket Data</button>
+        <button data-cat="Pulsa & Tagihan" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-darkCard text-slate-300 border border-white/10 hover:border-purple-400/50">Pulsa & Tagihan</button>
+      </div>
+    </div>
+
+    <!-- Grid Kartu Poster -->
+    <div id="catalogGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4"></div>
+
+    <!-- Tombol Tampilkan Lebih Banyak -->
+    <div id="loadMoreWrap" class="hidden mt-8 text-center">
+      <button
+        id="loadMoreBtn"
+        type="button"
+        class="group inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-darkCard hover:bg-[#17213E] text-purple-200 hover:text-white border border-purple-400/35 hover:border-purple-400/70 shadow-lg transition cursor-pointer"
+      >
+        <span id="loadMoreText">Lihat Lebih banyak</span>
+        <span class="transition-transform duration-200 group-hover:translate-y-0.5">↓</span>
+      </button>
+    </div>
+
+    <!-- Pesan Jika Pencarian Kosong -->
+    <div id="emptyState" class="hidden text-center py-12 bg-darkCard/60 border border-white/10 rounded-2xl mt-6">
+      <p class="text-base font-semibold text-slate-200">Layanan yang kamu cari belum muncul di daftar cepat.</p>
+      <p class="text-sm text-slate-400 mt-1">Coba cek katalog lengkap langsung di halaman toko utama.</p>
+      <a href="https://fahmicell.gamesquad.id" class="inline-block mt-4 fc-gradient text-white text-sm font-semibold px-5 py-2.5 rounded-xl">
+        Buka Katalog Lengkap
+      </a>
+    </div>
+
+    <!-- Banner Lihat Semua Layanan -->
+    <div class="mt-10 rounded-2xl p-6 sm:p-8 bg-gradient-to-r from-blue-900/40 via-purple-900/40 to-fuchsia-900/30 border border-purple-400/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <h3 class="text-lg sm:text-xl font-bold text-white">Cari game, pulsa, atau produk lainnya?</h3>
+        <p class="text-sm text-slate-300 mt-1">Akses seluruh daftar produk yang tersedia di toko utama FahmiCell.</p>
+      </div>
+      <a href="https://fahmicell.gamesquad.id" class="shrink-0 fc-gradient hover:opacity-95 text-white font-semibold px-6 py-3 rounded-xl shadow-lg shadow-purple-900/40 transition">
+        Lihat Semua Produk →
+      </a>
+    </div>
+
+    <!-- Info Web Dalam Pengembangan + Kritik & Saran -->
+    <div class="mt-6 rounded-2xl p-5 sm:p-6 bg-darkCard/90 border border-amber-400/25 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="space-y-1.5">
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">
+          <span>🚧</span>
+          <span>Web Dalam Pengembangan</span>
+        </span>
+        <p class="text-sm sm:text-base font-semibold text-white">
+          Website ini masih terus dalam tahap pengembangan. Jika ada kritik, saran, atau kendala layanan, silakan hubungi admin ya!
+        </p>
+        <p class="text-xs text-slate-400">
+          Masukan kamu sangat membantu bikin FahmiCell makin ngebut, lengkap, dan nyaman dipakai.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <a
+          href="https://wa.me/6285546520401?text=Halo%20Bos%20FahmiCell%2C%20saya%20ada%20kritik%20dan%20saran%20untuk%20web%20FahmiCell%3A%20"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/35 transition"
+        >
+          <span>💬</span>
+          <span>WhatsApp</span>
+        </a>
+
+        <a
+          href="https://www.instagram.com/f_hmiyhh?fqnt=MXR1Y3ozYzU1OHl2dg=="
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-fuchsia-500/15 hover:bg-fuchsia-500/25 text-fuchsia-300 border border-fuchsia-400/35 transition"
+        >
+          <span>📸</span>
+          <span>@f_hmiyhh</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-darkCard/50 py-6 text-center text-xs sm:text-sm text-slate-400">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>© <span id="year"></span> <strong class="text-slate-200">FahmiCell</strong> (fahmicell.my.id). Semua hak dilindungi.</p>
+      <p>Layanan top up & pembayaran digital cepat.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Bank label promosi yang akan diacak tiap halaman dibuka/di-render
+    const promoRandomPool = [
+      { text: "TERLARIS", style: "bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950" },
+      { text: "HARGA HEMAT", style: "bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950" },
+      { text: "PROMO KILAT", style: "bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950" },
+      { text: "BONUS TOP UP", style: "bg-gradient-to-r from-rose-600 to-amber-500 text-white" },
+      { text: "FAVORIT GAMER", style: "bg-gradient-to-r from-blue-600 to-purple-600 text-white" },
+      { text: "AUTO MASUK", style: "bg-gradient-to-r from-purple-600 to-fuchsia-500 text-white" },
+      { text: "STOK READY", style: "bg-gradient-to-r from-cyan-500 to-blue-600 text-white" },
+      { text: "SAT SET", style: "bg-gradient-to-r from-emerald-500 to-green-400 text-slate-950" },
+      { text: "DISKON SPESIAL", style: "bg-gradient-to-r from-fuchsia-600 to-rose-500 text-white" },
+      { text: "PALING DICARI", style: "bg-gradient-to-r from-indigo-600 to-cyan-500 text-white" }
+    ];
+
+    const layananList = [
+      {
+        nama: "MOBILE LEGENDS",
+        kategori: "Game",
+        ribbon: "RANDOM",
+        gambar: "img/mlbb.png",
+        ikonTeks: "MLBB",
+        ikonBg: "from-blue-600 to-indigo-800",
+        deskripsi: "Top up diamond & paket game MLBB. Isi ID Pengguna dan ID Zona.",
+        url: "https://fahmicell.gamesquad.id/game/mlbb"
+      },
+      {
+        nama: "FREE FIRE",
+        kategori: "Game",
+        ribbon: "RANDOM",
+        gambar: "img/ff.png",
+        ikonTeks: "FF",
+        ikonBg: "from-amber-500 to-orange-700",
+        deskripsi: "Top up diamond Free Fire instan. Siapkan Player ID kamu.",
+        url: "https://fahmicell.gamesquad.id/game/ff"
+      },
+      {
+        nama: "PUBG MOBILE",
+        kategori: "Game",
+        ribbon: "RANDOM",
+        gambar: "img/pubg.png",
+        ikonTeks: "PUBG",
+        ikonBg: "from-yellow-500 to-amber-800",
+        deskripsi: "Top up UC PUBG Mobile dengan proses cepat dan praktis.",
+        url: "https://fahmicell.gamesquad.id/game/pubg-mobile"
+      },
+      {
+        nama: "HONOR OF KINGS",
+        kategori: "Game",
+        ribbon: "RANDOM",
+        gambar: "img/hok.png",
+        ikonTeks: "HOK",
+        ikonBg: "from-rose-600 to-amber-700",
+        deskripsi: "Top up Tokens Honor of Kings cepat & aman. Siapkan Player ID kamu.",
+        url: "https://fahmicell.gamesquad.id/game/honor-of-kings"
+      },
+      {
+        nama: "VOUCHER ROBLOX",
+        kategori: "Voucher",
+        ribbon: "RANDOM",
+        gambar: "img/Roblok.png",
+        ikonTeks: "ROBLOX",
+        ikonBg: "from-emerald-500 to-teal-800",
+        deskripsi: "Dapatkan voucher Roblox untuk kebutuhan item & pengalaman game.",
+        url: "https://fahmicell.gamesquad.id/voucher/voucher-roblox"
+      },
+      {
+        nama: "GENSHIN IMPACT",
+        kategori: "Game",
+        ribbon: "RANDOM",
+        gambar: "img/gensin.png",
+        ikonTeks: "GENSHIN",
+        ikonBg: "from-cyan-500 to-purple-700",
+        deskripsi: "Top up Genesis Crystals & Blessings. Pilih server dan isi UID kamu.",
+        url: "https://fahmicell.gamesquad.id/game/genshin-impact"
+      },
+      {
+        nama: "DANA",
+        kategori: "E-Wallet",
+        ribbon: "RANDOM",
+        gambar: "img/dana.png",
+        ikonTeks: "DANA",
+        ikonBg: "from-sky-500 to-blue-700",
+        deskripsi: "Top up saldo DANA instan & praktis 24 jam.",
+        url: "https://fahmicell.gamesquad.id/ewallet/dana"
+      },
+      {
+        nama: "GOPAY",
+        kategori: "E-Wallet",
+        ribbon: "RANDOM",
+        gambar: "img/gopay.png",
+        ikonTeks: "GOPAY",
+        ikonBg: "from-emerald-500 to-cyan-700",
+        deskripsi: "Isi saldo GoPay cepat untuk belanja & transaksi harian.",
+        url: "https://fahmicell.gamesquad.id/ewallet/gopay"
+      },
+      {
+        nama: "OVO",
+        kategori: "E-Wallet",
+        ribbon: "RANDOM",
+        gambar: "img/ovo.png",
+        ikonTeks: "OVO",
+        ikonBg: "from-purple-600 to-indigo-900",
+        deskripsi: "Top up saldo OVO Cash otomatis masuk ke nomor tujuan.",
+        url: "https://fahmicell.gamesquad.id/ewallet/ovo"
+      },
+      {
+        nama: "SHOPEEPAY",
+        kategori: "E-Wallet",
+        ribbon: "RANDOM",
+        gambar: "img/shopeepay.png",
+        ikonTeks: "SPAY",
+        ikonBg: "from-orange-500 to-red-700",
+        deskripsi: "Top up saldo ShopeePay cepat untuk checkout makin hemat.",
+        url: "https://fahmicell.gamesquad.id/ewallet/shopeepay"
+      },
+      {
+        nama: "LINKAJA",
+        kategori: "E-Wallet",
+        ribbon: "RANDOM",
+        gambar: "img/linkaja.png",
+        ikonTeks: "LINKAJA",
+        ikonBg: "from-red-600 to-rose-800",
+        deskripsi: "Isi saldo LinkAja praktis kapan saja.",
+        url: "https://fahmicell.gamesquad.id/ewallet/link-aja"
+      },
+      {
+        nama: "SHOPIE DRIVER",
+        kategori: "E-Wallet",
+        ribbon: "RANDOM",
+        gambar: "img/sdriver.png",
+        ikonTeks: "LINKAJA",
+        ikonBg: "from-red-600 to-rose-800",
+        deskripsi: "Isi saldo LinkAja praktis kapan saja.",
+        url: "https://fahmicell.gamesquad.id/ewallet/shopee-driver"
+      },
+      {
+        nama: "GRAB DRIVER",
+        kategori: "E-Wallet",
+        ribbon: "RANDOM",
+        gambar: "img/gdriver.png",
+        ikonTeks: "LINKAJA",
+        ikonBg: "from-red-600 to-rose-800",
+        deskripsi: "Isi saldo LinkAja praktis kapan saja.",
+        url: "https://fahmicell.gamesquad.id/ewallet/grab-driver"
+      },
+      {
+        nama: "MAXIM",
+        kategori: "E-Wallet",
+        ribbon: "RANDOM",
+        gambar: "img/maxim.png",
+        ikonTeks: "LINKAJA",
+        ikonBg: "from-red-600 to-rose-800",
+        deskripsi: "Isi saldo LinkAja praktis kapan saja.",
+        url: "https://fahmicell.gamesquad.id/ewallet/maxim"
+      },
+      {
+        nama: "MAXIM DRIVER",
+        kategori: "E-Wallet",
+        ribbon: "RANDOM",
+        gambar: "img/mdriver.png",
+        ikonTeks: "LINKAJA",
+        ikonBg: "from-red-600 to-rose-800",
+        deskripsi: "Isi saldo LinkAja praktis kapan saja.",
+        url: "https://fahmicell.gamesquad.id/ewallet/maxim-driver"
+      },
+      {
+        nama: "GOJEK DRIVER",
+        kategori: "E-Wallet",
+        ribbon: "RANDOM",
+        gambar: "img/jdriver.png",
+        ikonTeks: "LINKAJA",
+        ikonBg: "from-red-600 to-rose-800",
+        deskripsi: "Isi saldo LinkAja praktis kapan saja.",
+        url: "https://fahmicell.gamesquad.id/ewallet/gojek-driver"
+      },
+      {
+        nama: "VALORANT",
+        kategori: "Game",
+        ribbon: "RANDOM",
+        gambar: "img/valorant.png",
+        ikonTeks: "VALO",
+        ikonBg: "from-slate-600 to-zinc-900",
+        deskripsi: "Top up VP Valorant.",
+        url: "https://fahmicell.gamesquad.id/game/valorant"
+      },
+      {
+        nama: "CALL OF DUTY MOBILE",
+        kategori: "Game",
+        ribbon: "RANDOM",
+        gambar: "img/codm.png",
+        ikonTeks: "CODM",
+        ikonBg: "from-slate-600 to-zinc-900",
+        deskripsi: "Top up CP Call of Duty Mobile instan untuk battle pass & bundle.",
+        url: "https://fahmicell.gamesquad.id/game/call-of-duty"
+      },
+      {
+        nama: "PUBG MOBILE NEW STATE",
+        kategori: "Game",
+        ribbon: "RANDOM",
+        gambar: "img/nc.png",
+        ikonTeks: "New State",
+        ikonBg: "from-slate-600 to-zinc-900",
+        deskripsi: "Top up NC NEW STATE instan.",
+        url: "https://fahmicell.gamesquad.id/game/new-state-mobile"
+      },
+      {
+        nama: "HAGO",
+        kategori: "Game",
+        ribbon: "RANDOM",
+        gambar: "img/hago.png",
+        ikonTeks: "hago",
+        ikonBg: "from-slate-600 to-zinc-900",
+        deskripsi: "Top up Diamond Hago.",
+        url: "https://fahmicell.gamesquad.id/game/hago"
+      },
+      {
+        nama: "FORNITE",
+        kategori: "Game",
+        ribbon: "RANDOM",
+        gambar: "img/fornite.png",
+        ikonTeks: "Fornite",
+        ikonBg: "from-slate-600 to-zinc-900",
+        deskripsi: "Top up Fornite.",
+        url: "https://fahmicell.gamesquad.id/game/fortnite"
+      },
+      {
+        nama: "GOOGLE PLAY VOUCHER",
+        kategori: "Voucher",
+        ribbon: "RANDOM",
+        gambar: "img/play.png",
+        ikonTeks: "Googel Play",
+        ikonBg: "from-violet-600 to-fuchsia-800",
+        deskripsi: "Buka halaman utama untuk memilih voucher google play.",
+        url: "https://fahmicell.gamesquad.id/voucher/google-play-voucher"
+      },
+      {
+        nama: "VOUCHER MOBILE LEGEND",
+        kategori: "Voucher",
+        ribbon: "RANDOM",
+        gambar: "img/mlbb.png",
+        ikonTeks: "ML",
+        ikonBg: "from-violet-600 to-fuchsia-800",
+        deskripsi: "Buka halaman utama untuk memilih vaucher Mobile Legend.",
+        url: "https://fahmicell.gamesquad.id/voucher/mobile-legend-voucher"
+      },
+      {
+        nama: "GARENA SHELLS",
+        kategori: "Voucher",
+        ribbon: "RANDOM",
+        gambar: "img/garena.png",
+        ikonTeks: "Garena",
+        ikonBg: "from-violet-600 to-fuchsia-800",
+        deskripsi: "Buka halaman utama untuk memilih vaucher Garena.",
+        url: "https://fahmicell.gamesquad.id/voucher/garena-shells"
+      },
+      {
+        nama: "UNIPIN",
+        kategori: "Voucher",
+        ribbon: "RANDOM",
+        gambar: "img/unipin.png",
+        ikonTeks: "UP",
+        ikonBg: "from-violet-600 to-fuchsia-800",
+        deskripsi: "Buka halaman utama untuk memilih vaucher Unipin.",
+        url: "https://fahmicell.gamesquad.id/voucher/unipin"
+      },
+      {
+        nama: "STEAM WALLET",
+        kategori: "Voucher",
+        ribbon: "RANDOM",
+        gambar: "img/steam.png",
+        ikonTeks: "Steam",
+        ikonBg: "from-violet-600 to-fuchsia-800",
+        deskripsi: "Buka halaman utama untuk memilih vaucher Steam Wallet.",
+        url: "https://fahmicell.gamesquad.id/voucher/steam-wallet"
+      },
+      {
+        nama: "TIKTOK",
+        kategori: "Voucher",
+        ribbon: "RANDOM",
+        gambar: "img/tt.png",
+        ikonTeks: "TT",
+        ikonBg: "from-violet-600 to-fuchsia-800",
+        deskripsi: "Buka halaman utama untuk memilih vaucher koin TikTok.",
+        url: "https://fahmicell.gamesquad.id/voucher/voucher-tiktok"
+      },
+      {
+        nama: "WE TV",
+        kategori: "Voucher",
+        ribbon: "RANDOM",
+        gambar: "img/tv.png",
+        ikonTeks: "WTV",
+        ikonBg: "from-rose-600 to-purple-800",
+        deskripsi: "Aktivasi & langganan streaming WeTV cepat dan praktis.",
+        url: "https://fahmicell.gamesquad.id/voucher/we-tv"
+      },
+      {
+        nama: "VIDIO",
+        kategori: "Streaming",
+        ribbon: "RANDOM",
+        gambar: "img/vidio.png",
+        ikonTeks: "STREAM",
+        ikonBg: "from-blue-600 to-fuchsia-700",
+        deskripsi: "Langganan paket streaming film, drama, dan olahraga favorit.",
+        url: "https://fahmicell.gamesquad.id/streaming/vidio"
+      },
+      {
+        nama: "NETFILX",
+        kategori: "Streaming",
+        ribbon: "RANDOM",
+        gambar: "img/netflix.png",
+        ikonTeks: "STREAM",
+        ikonBg: "from-blue-600 to-fuchsia-700",
+        deskripsi: "Langganan paket streaming film, drama, dan olahraga favorit.",
+        url: "https://fahmicell.gamesquad.id/streaming/netflix"
+      },
+      {
+        nama: "WeTV",
+        kategori: "Streaming",
+        ribbon: "RANDOM",
+        gambar: "img/tv.png",
+        ikonTeks: "STREAM",
+        ikonBg: "from-blue-600 to-fuchsia-700",
+        deskripsi: "Langganan paket streaming film, drama, dan olahraga favorit.",
+        url: "https://fahmicell.gamesquad.id/streaming/wetv"
+      },
+      {
+        nama: "TIKTOK",
+        kategori: "Streaming",
+        ribbon: "RANDOM",
+        gambar: "img/tt.png",
+        ikonTeks: "STREAM",
+        ikonBg: "from-blue-600 to-fuchsia-700",
+        deskripsi: "Langganan paket streaming film, drama, dan olahraga favorit.",
+        url: "https://fahmicell.gamesquad.id/streaming/tiktok"
+      },
+      {
+        nama: "NEX PARABOLA",
+        kategori: "Streaming",
+        ribbon: "RANDOM",
+        gambar: "img/nex.png",
+        ikonTeks: "STREAM",
+        ikonBg: "from-blue-600 to-fuchsia-700",
+        deskripsi: "Langganan paket streaming film, drama, dan olahraga favorit.",
+        url: "https://fahmicell.gamesquad.id/streaming/nex-parabola"
+      },
+      {
+        nama: "KVISION",
+        kategori: "Streaming",
+        ribbon: "RANDOM",
+        gambar: "img/k.png",
+        ikonTeks: "STREAM",
+        ikonBg: "from-blue-600 to-fuchsia-700",
+        deskripsi: "Langganan paket streaming film, drama, dan olahraga favorit.",
+        url: "https://fahmicell.gamesquad.id/streaming/kvision"
+      },
+      {
+        nama: "E-TOLL BRI",
+        kategori: "E-Tol",
+        ribbon: "RANDOM",
+        gambar: "img/bri.png",
+        ikonTeks: "E-TOLL",
+        ikonBg: "from-emerald-600 to-teal-800",
+        deskripsi: "Top up saldo e-toll & kartu uang elektronik untuk perjalanan lancar.",
+        url: "https://fahmicell.gamesquad.id/etoll/saldo-etoll-bri"
+      },
+      {
+        nama: "E-TOLL MANDIRI",
+        kategori: "E-Tol",
+        ribbon: "RANDOM",
+        gambar: "img/mandiri.png",
+        ikonTeks: "E-TOLL",
+        ikonBg: "from-emerald-600 to-teal-800",
+        deskripsi: "Top up saldo e-toll & kartu uang elektronik untuk perjalanan lancar.",
+        url: "https://fahmicell.gamesquad.id/etoll/saldo-etoll-mandiri"
+      },
+      {
+        nama: "E-TOLL BNI",
+        kategori: "E-Tol",
+        ribbon: "RANDOM",
+        gambar: "img/bni.png",
+        ikonTeks: "E-TOLL",
+        ikonBg: "from-emerald-600 to-teal-800",
+        deskripsi: "Top up saldo e-toll & kartu uang elektronik untuk perjalanan lancar.",
+        url: "https://fahmicell.gamesquad.id/etoll/saldo-etoll-bni"
+      },
+      {
+        nama: "TELKOMSEL",
+        kategori: "Paket Data",
+        ribbon: "RANDOM",
+        gambar: "img/telkom.png",
+        ikonTeks: "Telkom",
+        ikonBg: "from-violet-600 to-fuchsia-800",
+        deskripsi: "Buka halaman utama untuk memilih pulsa.",
+        url: "https://fahmicell.gamesquad.id/paket-data/telkomsel"
+      },
+      {
+        nama: "INDOSAT",
+        kategori: "Paket Data",
+        ribbon: "RANDOM",
+        gambar: "img/indo.png",
+        ikonTeks: "indosat",
+        ikonBg: "from-violet-600 to-fuchsia-800",
+        deskripsi: "Buka halaman utama untuk memilih pulsa.",
+        url: "https://fahmicell.gamesquad.id/paket-data/isat"
+      },
+      {
+        nama: "XL",
+        kategori: "Paket Data",
+        ribbon: "RANDOM",
+        gambar: "img/xl.png",
+        ikonTeks: "indosat",
+        ikonBg: "from-violet-600 to-fuchsia-800",
+        deskripsi: "Buka halaman utama untuk memilih pulsa.",
+        url: "https://fahmicell.gamesquad.id/paket-data/xl"
+      },
+      {
+        nama: "TRI",
+        kategori: "Paket Data",
+        ribbon: "RANDOM",
+        gambar: "img/tri.png",
+        ikonTeks: "3",
+        ikonBg: "from-violet-600 to-fuchsia-800",
+        deskripsi: "Buka halaman utama untuk memilih pulsa.",
+        url: "https://fahmicell.gamesquad.id/paket-data/tri"
+      },
+      {
+        nama: "AXIS",
+        kategori: "Paket Data",
+        ribbon: "RANDOM",
+        gambar: "img/axis.png",
+        ikonTeks: "axis",
+        ikonBg: "from-violet-600 to-fuchsia-800",
+        deskripsi: "Buka halaman utama untuk memilih pulsa.",
+        url: "https://fahmicell.gamesquad.id/paket-data/axis"
+      },
+      {
+        nama: "SMARTFREN",
+        kategori: "Paket Data",
+        ribbon: "RANDOM",
+        gambar: "img/smart.png",
+        ikonTeks: "Smartfrend",
+        ikonBg: "from-violet-600 to-fuchsia-800",
+        deskripsi: "Buka halaman utama untuk memilih pulsa.",
+        url: "https://fahmicell.gamesquad.id/paket-data/smartfren"
+      },
+      {
+        nama: "BY.U",
+        kategori: "Paket Data",
+        ribbon: "RANDOM",
+        gambar: "img/byu.png",
+        ikonTeks: "By.U",
+        ikonBg: "from-violet-600 to-fuchsia-800",
+        deskripsi: "Buka halaman utama untuk memilih pulsa.",
+        url: "https://fahmicell.gamesquad.id/paket-data/byu"
+      },
+      {
+        nama: "EA PLAY",
+        kategori: "Voucher",
+        ribbon: "RANDOM",
+        gambar: "img/ea.png",
+        ikonTeks: "EA",
+        ikonBg: "from-violet-600 to-fuchsia-800",
+        deskripsi: "Buka halaman utama untuk memilih vaucher EA.",
+        url: "https://fahmicell.gamesquad.id/voucher/ea-play"
+      },
+      {
+        nama: "VALORANT RIOT CASH",
+        kategori: "Voucher",
+        ribbon: "RANDOM",
+        gambar: "img/valorant.png",
+        ikonTeks: "Valo",
+        ikonBg: "from-violet-600 to-fuchsia-800",
+        deskripsi: "Buka halaman utama untuk memilih vaucher Valorant.",
+        url: "https://fahmicell.gamesquad.id/voucher/valorant-riot-cash"
+      },
+      {
+        nama: "WEBTOON",
+        kategori: "Voucher",
+        ribbon: "RANDOM",
+        gambar: "img/w.png",
+        ikonTeks: "Webtoon",
+        ikonBg: "from-violet-600 to-fuchsia-800",
+        deskripsi: "Buka halaman utama untuk memilih vaucher Weptoon.",
+        url: "https://fahmicell.gamesquad.id/voucher/webtoon"
+      },
+      {
+        nama: "TOKEN LISTRIK",
+        kategori: "Pulsa & Tagihan",
+        ribbon: "RANDOM",
+        gambar: "img/pln.png",
+        ikonTeks: "PLN",
+        ikonBg: "from-violet-600 to-fuchsia-800",
+        deskripsi: "Buka halaman utama untuk memilih token listrik.",
+        url: "https://fahmicell.gamesquad.id/pln/token-listrik"
+      },
+      {
+        nama: "TELKOMSEL",
+        kategori: "Pulsa & Tagihan",
+        ribbon: "RANDOM",
+        gambar: "img/telkom.png",
+        ikonTeks: "Telkom",
+        ikonBg: "from-violet-600 to-fuchsia-800",
+        deskripsi: "Buka halaman utama untuk memilih pulsa.",
+        url: "https://fahmicell.gamesquad.id/pulsa/telkomsel"
+      },
+      {
+        nama: "INDOSAT",
+        kategori: "Pulsa & Tagihan",
+        ribbon: "RANDOM",
+        gambar: "img/indo.png",
+        ikonTeks: "indosat",
+        ikonBg: "from-violet-600 to-fuchsia-800",
+        deskripsi: "Buka halaman utama untuk memilih pulsa.",
+        url: "https://fahmicell.gamesquad.id/pulsa/isat"
+      },
+      {
+        nama: "XL",
+        kategori: "Pulsa & Tagihan",
+        ribbon: "RANDOM",
+        gambar: "img/xl.png",
+        ikonTeks: "indosat",
+        ikonBg: "from-violet-600 to-fuchsia-800",
+        deskripsi: "Buka halaman utama untuk memilih pulsa.",
+        url: "https://fahmicell.gamesquad.id/pulsa/xl"
+      },
+      {
+        nama: "TRI",
+        kategori: "Pulsa & Tagihan",
+        ribbon: "RANDOM",
+        gambar: "img/tri.png",
+        ikonTeks: "3",
+        ikonBg: "from-violet-600 to-fuchsia-800",
+        deskripsi: "Buka halaman utama untuk memilih pulsa.",
+        url: "https://fahmicell.gamesquad.id/pulsa/tri"
+      },
+      {
+        nama: "AXIS",
+        kategori: "Pulsa & Tagihan",
+        ribbon: "RANDOM",
+        gambar: "img/axis.png",
+        ikonTeks: "axis",
+        ikonBg: "from-violet-600 to-fuchsia-800",
+        deskripsi: "Buka halaman utama untuk memilih pulsa.",
+        url: "https://fahmicell.gamesquad.id/pulsa/axis"
+      },
+      {
+        nama: "SMARTFREN",
+        kategori: "Pulsa & Tagihan",
+        ribbon: "RANDOM",
+        gambar: "img/smart.png",
+        ikonTeks: "Smartfrend",
+        ikonBg: "from-violet-600 to-fuchsia-800",
+        deskripsi: "Buka halaman utama untuk memilih pulsa.",
+        url: "https://fahmicell.gamesquad.id/pulsa/smartfren"
+      },
+      {
+        nama: "BY.U",
+        kategori: "Pulsa & Tagihan",
+        ribbon: "RANDOM",
+        gambar: "img/byu.png",
+        ikonTeks: "By.U",
+        ikonBg: "from-violet-600 to-fuchsia-800",
+        deskripsi: "Buka halaman utama untuk memilih pulsa.",
+        url: "https://fahmicell.gamesquad.id/pulsa/byu"
+      },
+      {
+        nama: "PDAM",
+        kategori: "Pulsa & Tagihan",
+        ribbon: "RANDOM",
+        gambar: "img/pdam.png",
+        ikonTeks: "PDAM",
+        ikonBg: "from-violet-600 to-fuchsia-800",
+        deskripsi: "Buka halaman utama untuk membayar tagihan.",
+        url: "https://fahmicell.gamesquad.id/pdam"
+      },
+      {
+        nama: "INDIHOME",
+        kategori: "Pulsa & Tagihan",
+        ribbon: "RANDOM",
+        gambar: "img/indihome.png",
+        ikonTeks: "IndiHome",
+        ikonBg: "from-violet-600 to-fuchsia-800",
+        deskripsi: "Buka halaman utama untuk membayar tagihan.",
+        url: "https://fahmicell.gamesquad.id/telkom-indihome"
+      },
+      {
+        nama: "BPJS KESEHATAN",
+        kategori: "Pulsa & Tagihan",
+        ribbon: "RANDOM",
+        gambar: "img/bpjs.png",
+        ikonTeks: "BPJS",
+        ikonBg: "from-violet-600 to-fuchsia-800",
+        deskripsi: "Buka halaman utama untuk membayar tagihan.",
+        url: "https://fahmicell.gamesquad.id/bpjs-kesehatan"
+      },
+      {
+        nama: "BPJS KETENAGAKERJAAN",
+        kategori: "Pulsa & Tagihan",
+        ribbon: "RANDOM",
+        gambar: "img/kerja.png",
+        ikonTeks: "BPJS",
+        ikonBg: "from-violet-600 to-fuchsia-800",
+        deskripsi: "Buka halaman utama untuk membayar tagihan.",
+        url: "https://fahmicell.gamesquad.id/bpjs-ketenagakerjaan/bpu"
+      }
+    ];
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Diacak ulang setiap kali halaman di-refresh khusus untuk kategori "Semua"
+    const semuaAcakList = shuffleArray(layananList);
+
+    // Acak urutan label ribbon tiap kali halaman dimuat, lalu bagikan tanpa duplikat berdekatan
+    const shuffledPool = shuffleArray(promoRandomPool);
+    const assignedRibbons = new Map();
+
+    semuaAcakList.forEach((item, index) => {
+      const key = `${item.kategori}::${item.nama}::${item.url}`;
+      if (item.ribbon && item.ribbon !== "RANDOM") {
+        assignedRibbons.set(key, {
+          text: item.ribbon,
+          style: item.ribbonStyle || "bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950"
+        });
+      } else {
+        const picked = shuffledPool[index % shuffledPool.length];
+        assignedRibbons.set(key, {
+          text: picked.text,
+          style: picked.style
+        });
+      }
+    });
+
+    const INITIAL_LIMIT = 6;
+    const STEP_LIMIT = 6;
+
+    const gridEl = document.getElementById("catalogGrid");
+    const searchEl = document.getElementById("searchInput");
+    const emptyEl = document.getElementById("emptyState");
+    const catButtons = document.querySelectorAll(".cat-btn");
+    const loadMoreWrap = document.getElementById("loadMoreWrap");
+    const loadMoreBtn = document.getElementById("loadMoreBtn");
+    const loadMoreText = document.getElementById("loadMoreText");
+
+    let activeCategory = "Semua";
+    let visibleCount = INITIAL_LIMIT;
+
+    function createFallbackPoster(item) {
+      const box = document.createElement("div");
+      box.className = `h-full w-full bg-gradient-to-br ${item.ikonBg} flex items-center justify-center p-3 text-center`;
+      const span = document.createElement("span");
+      span.className = "text-white font-black text-sm sm:text-base tracking-wider drop-shadow";
+      span.textContent = item.ikonTeks;
+      box.appendChild(span);
+      return box;
+    }
+
+    function renderCatalog() {
+      const keyword = searchEl.value.trim().toLowerCase();
+      const isSearching = keyword !== "";
+
+      // Kategori "Semua" pakai urutan acak tiap refresh; kategori tertentu pakai urutan asli layananList
+      const sourceList = activeCategory === "Semua" ? semuaAcakList : layananList;
+
+      const filtered = sourceList.filter((item) => {
+        const matchCat = activeCategory === "Semua" || item.kategori === activeCategory;
+        const matchText =
+          !isSearching ||
+          item.nama.toLowerCase().includes(keyword) ||
+          item.kategori.toLowerCase().includes(keyword) ||
+          item.deskripsi.toLowerCase().includes(keyword);
+        return matchCat && matchText;
+      });
+
+      gridEl.innerHTML = "";
+
+      if (filtered.length === 0) {
+        emptyEl.classList.remove("hidden");
+        loadMoreWrap.classList.add("hidden");
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+
+      // Batasi 6 dulu hanya saat di kategori "Semua" dan belum mencari
+      const usePagination = activeCategory === "Semua" && !isSearching;
+      const itemsToShow = usePagination ? filtered.slice(0, visibleCount) : filtered;
+
+      itemsToShow.forEach((item) => {
+        const key = `${item.kategori}::${item.nama}::${item.url}`;
+        const ribbonInfo = assignedRibbons.get(key) || promoRandomPool[0];
+
+        const card = document.createElement("a");
+        card.href = item.url;
+        card.title = `${item.nama} — ${item.deskripsi}`;
+        card.className =
+          "group flex flex-col items-center text-center transition duration-200 hover:-translate-y-1";
+
+        const posterFrame = document.createElement("div");
+        posterFrame.className =
+          "relative w-full aspect-[3/4] poster-shape overflow-hidden bg-slate-950/90 border border-white/15 group-hover:border-purple-400/70 shadow-lg group-hover:shadow-purple-900/40 flex items-center justify-center p-2";
+
+        const ribbonWrap = document.createElement("div");
+        ribbonWrap.className =
+          "absolute inset-x-0 bottom-0 pb-2 pt-5 px-1.5 bg-gradient-to-t from-black/85 via-black/35 to-transparent pointer-events-none z-10";
+
+        const ribbonBar = document.createElement("div");
+        ribbonBar.className =
+          `w-full py-1 px-2 rounded-md shadow-md -rotate-2 ${ribbonInfo.style}`;
+
+        const ribbonText = document.createElement("span");
+        ribbonText.className =
+          "block text-[10px] font-extrabold uppercase tracking-wide leading-tight truncate";
+        ribbonText.textContent = ribbonInfo.text;
+
+        ribbonBar.appendChild(ribbonText);
+        ribbonWrap.appendChild(ribbonBar);
+
+        if (item.gambar && item.gambar.trim() !== "") {
+          const img = document.createElement("img");
+          img.src = item.gambar;
+          img.alt = item.nama;
+          img.className =
+            "max-h-full max-w-full w-auto h-auto object-contain rounded-lg transition-transform duration-300 group-hover:scale-105";
+          img.onerror = () => {
+            posterFrame.innerHTML = "";
+            posterFrame.appendChild(createFallbackPoster(item));
+            posterFrame.appendChild(ribbonWrap);
+          };
+          posterFrame.appendChild(img);
+        } else {
+          posterFrame.appendChild(createFallbackPoster(item));
+        }
+
+        posterFrame.appendChild(ribbonWrap);
+
+        const title = document.createElement("h3");
+        title.className =
+          "mt-2.5 text-xs sm:text-sm font-extrabold uppercase tracking-wide text-slate-100 group-hover:text-purple-300 transition leading-snug";
+        title.textContent = item.nama;
+
+        card.appendChild(posterFrame);
+        card.appendChild(title);
+        gridEl.appendChild(card);
+      });
+
+      const remaining = filtered.length - itemsToShow.length;
+
+      if (usePagination && remaining > 0) {
+        loadMoreWrap.classList.remove("hidden");
+        loadMoreText.textContent = `Lihat Lebih banyak (${remaining} lagi)`;
+      } else {
+        loadMoreWrap.classList.add("hidden");
+      }
+    }
+
+    loadMoreBtn.addEventListener("click", () => {
+      visibleCount += STEP_LIMIT;
+      renderCatalog();
+    });
+
+    catButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.dataset.cat;
+        visibleCount = INITIAL_LIMIT;
+
+        catButtons.forEach((b) => {
+          b.className =
+            "cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-darkCard text-slate-300 border border-white/10 hover:border-purple-400/50";
+        });
+
+        btn.className =
+          "cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold fc-gradient text-white";
+
+        renderCatalog();
+      });
+    });
+
+    searchEl.addEventListener("input", () => {
+      visibleCount = INITIAL_LIMIT;
+      renderCatalog();
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    renderCatalog();
+  </script>
+</body>
+</html>
